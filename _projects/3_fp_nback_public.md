@@ -56,9 +56,9 @@ Across both studies, the hard game was harder in the same way: accuracy went dow
 The main scatterplot uses an interval selection (the "box" you drag). Selecting people in the scatterplot filters the bar chart, the count of selected people, and the summary statistics on its right, so you can compare any group of people with everyone else without needing to read a table of 25 rows. This is more useful than a fixed chart because the interesting question is which kinds of people handle the hard task in different ways, and the box lets you ask that question yourself.
 
 ## Sources and notes
-Main dataset: Behavioral data from a spatial n-back task with 25 participants (accuracy and reaction time for 1-back and 3-back). [Available at:](https://www.psycharchives.org/en/item/95f683ad-1956-49b6-b15e-60d56b60b98e).
+Main dataset: Behavioral data from a spatial n-back task with 25 participants (accuracy and reaction time for 1-back and 3-back). Available [here](https://www.psycharchives.org/en/item/95f683ad-1956-49b6-b15e-60d56b60b98e).
 
-Contextual dataset: Multimodal n-back task with music, behavioral data. PhysioNet. [Available at:](https://physionet.org/content/multimodal-nback-music/1.0.0/Behavioral_data/#files-panel). The files are separated by participant, so I combined them into one table. Only 5 participants (each with a Calming and a Vexing file) are in my version.
+Contextual dataset: Multimodal n-back task with music, behavioral data. PhysioNet. Available [here](https://physionet.org/content/multimodal-nback-music/1.0.0/Behavioral_data/#files-panel). The files are separated by participant, so I combined them into one table. Only 5 participants (each with a Calming and a Vexing file) are in my version.
 
 Contextual visualizations: both contextual charts (accuracy and reaction time by music type) were made by me in Python with Altair. The code is in the notebook linked under "The Analysis" below.
 

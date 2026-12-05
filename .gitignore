@@ -12,3 +12,4 @@ __pycache__/
 .DS_Store
 
 ## Gemfile.lock
+online_cv_public/ 

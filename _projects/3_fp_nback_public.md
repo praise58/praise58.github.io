@@ -10,7 +10,7 @@ custom_js:
   - justcharts 
 ---
 
-photo taken from [this link](https://www.researchgate.net/figure/Schematic-overview-of-N-back-spatial-task-The-N-back-spatial-task-consists-of-two_fig2_345545580).
+### By Praise Kim
 
 
 ## What is an n-back? 
@@ -39,23 +39,30 @@ The following shows accuracy and reaction time from an n-back that tests memory 
 
 ### N-back accuracy across vexing and calming music
 <vegachart schema-url="{{ site.baseurl }}/assets/json/final_nback_context_accuracy.json" style="width: 100%"></vegachart>
+Each bar shows the group average, and each black dot is one participant. On the easy 1-back, people answered about 85% of trials correctly. On the hard 3-back, that dropped to about 60%. This matches what we saw in the main data: the harder game costs accuracy. The type of music made almost no difference to accuracy. The blue and orange bars are nearly the same height in both games. I used two clearly different colors because "Calming" and "Vexing" are two separate categories rather than a scale from low to high.
 
-This second visualization compares the 10 individual ego subnetworks by total user count while simultaneously encoding how tightly interconnected each subnetwork's members are. In this bar chart, each ego subnetwork (`ego_label:N`) is encoded on the x-axis as a nominal category sorted in descending order by size, subnetwork population (`total_members:Q`) is encoded on the y-axis as a quantitative variable, and the average friend count within each subnetwork (`mean_degree:Q`) is mapped to a color scale using the `viridis` colormap. I selected `viridis` because it is perceptually uniform and colorblind-safe, allowing viewers to see immediately that larger subnetworks (such as Ego 107 and Ego 1684) do not necessarily have the highest average internal connectivity compared to denser, mid-sized clusters like Ego 1912. To construct this dataset in Python, each node was assigned to its primary ego network using a minimum-ID grouping rule over edges incident to the 10 ego centers, followed by a `.groupby().agg()` summary computing total members, mean degree, and maximum degree per subnetwork.
+### Reaction time across calming and vexing music
 
-### N-back reaction time across vexing and calming music
 <vegachart schema-url="{{ site.baseurl }}/assets/json/final_nback_context_rt.json" style="width: 100%"></vegachart>
 
-## Interactivity Discussion
+Reaction time tells a second story. People responded more slowly on the hard 3-back than on the easy 1-back, which fits the idea that harder memory work takes more time. People who heard vexing music also responded faster in both games than people who heard calming music, though the dots show a lot of spread between individuals. With only 5 participants, I would treat this as an interesting hint and not a firm conclusion. In both charts I started the vertical axis at zero so that the bar heights can be compared fairly. Trials where a person did not respond were left out of the reaction time averages, but they were counted as wrong answers in the accuracy chart.
 
-To go beyond standard pan and zoom, both visualizations incorporate targeted Altair selection mechanisms that clarify overlapping network patterns. In the first plot, an interactive `binding_select` dropdown menu (`ego_select`) filters the entire degree histogram by individual ego subnetwork (`ego_label`), allowing the viewer to isolate how a single user's friend circle compares against the global right-tailed distribution without visual clutter. In the second plot, a `selection_point` click interaction (`bar_select`) paired with conditional opacity dims unselected bars to 35% opacity while keeping the clicked subnetwork at full brightness alongside rich hover tooltips, making it much easier to compare specific subnetworks side-by-side.
+## 3. Putting it together
 
+Across both studies, the hard game was harder in the same way: accuracy went down and responses took longer. The main data adds a more personal lesson, that people vary in how they handle the extra difficulty. Some give up speed to stay accurate, and others do the reverse. The music study suggests that the background around a task might shift how fast we respond, even when it does not change how many answers we get right. A larger study would be needed to find out if that is really true.
 
-## Data & Analysis Links
+## Interactivity discussion
 
-<div class="left">
-{% include elements/button.html link="https://snap.stanford.edu/data/ego-Facebook.html" text="The Data" %}
-</div>
+The main scatterplot uses an interval selection (the "box" you drag). Selecting people in the scatterplot filters the bar chart, the count of selected people, and the summary statistics on its right, so you can compare any group of people with everyone else without needing to read a table of 25 rows. This is more useful than a fixed chart because the interesting question is which kinds of people handle the hard task in different ways, and the box lets you ask that question yourself.
 
-<div class="right">
-{% include elements/button.html link="https://github.com/praise58/praise58.github.io/blob/main/python_notebooks/hw5_ego_facebook.ipynb" text="The Analysis" %}
-</div>
+## Sources and notes
+Main dataset: Behavioral data from a spatial n-back task with 25 participants (accuracy and reaction time for 1-back and 3-back). [Available at:](https://www.psycharchives.org/en/item/95f683ad-1956-49b6-b15e-60d56b60b98e).
+
+Contextual dataset: Multimodal n-back task with music, behavioral data. PhysioNet. [Available at:](https://physionet.org/content/multimodal-nback-music/1.0.0/Behavioral_data/#files-panel). The files are separated by participant, so I combined them into one table. Only 5 participants (each with a Calming and a Vexing file) are in my version.
+
+Contextual visualizations: both contextual charts (accuracy and reaction time by music type) were made by me in Python with Altair. The code is in the notebook linked under "The Analysis" below.
+
+Image: see the link at the top of this page.
+
+Data & Analysis Links
+<div class="left"> {% include elements/button.html link="https://www.psycharchives.org/en/item/95f683ad-1956-49b6-b15e-60d56b60b98e" text="The Data" %} </div> <div class="right"> {% include elements/button.html link="https://github.com/praise58/praise58.github.io/blob/main/python_notebooks/final_visualization_public.ipynb" text="The Analysis" %} </div

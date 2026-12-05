@@ -63,4 +63,4 @@ Contextual dataset: Multimodal n-back task with music, behavioral data. PhysioNe
 Contextual visualizations: both contextual charts (accuracy and reaction time by music type) were made by me in Python with Altair. The code is in the notebook linked under "The Analysis" below.
 
 Data & Analysis Links
-<div class="left"> {% include elements/button.html link="https://www.psycharchives.org/en/item/95f683ad-1956-49b6-b15e-60d56b60b98e" text="The Data" %} </div> <div class="right"> {% include elements/button.html link="https://github.com/praise58/praise58.github.io/blob/main/python_notebooks/final_visualization_public.ipynb" text="The Analysis" %} </div
+<div class="left"> {% include elements/button.html link="https://www.psycharchives.org/en/item/95f683ad-1956-49b6-b15e-60d56b60b98e" text="The Data" %} </div> <div class="right"> {% include elements/button.html link="https://github.com/praise58/praise58.github.io/blob/main/python_notebooks/final_visualization_public.ipynb" text="The Analysis" %} </div>

@@ -1,6 +1,6 @@
 ---
 name: Comparing performance in easy vs. hard memory tasks
-tools: [Python, Altair, vega-lite]
+tools: [Python, HTML, Altair, vega-lite]
 image: assets/pngs/cars.png
 description: Interactive visualization of how accuracy and reaction time change between an easy and a hard memory task.
 custom_js:

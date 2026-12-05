@@ -1,14 +1,17 @@
 ---
 name: Comparing performance in easy vs. hard memory tasks
 tools: [Python, Altair, vega-lite]
-image: assets/pngs/cars.png
-description: Interactive visualizations exploring friend degree distributions and subnetwork connectivity in the SNAP ego-Facebook dataset.
+image: assets/pngs/Schematic-overview-of-N-back-spatial-task-The-N-back-spatial-task-consists-of-two.png
+description: Interactive visualization of how accuracy and reaction time change between an easy and a hard memory task.
 custom_js:
   - vega.min
   - vega-lite.min
   - vega-embed.min
   - justcharts 
 ---
+
+photo taken from [this link](https://www.researchgate.net/figure/Schematic-overview-of-N-back-spatial-task-The-N-back-spatial-task-consists-of-two_fig2_345545580).
+
 
 ## What is an n-back? 
 
@@ -32,16 +35,20 @@ How do reaction time and accuracy change when subjects are listening to vexing m
 
 ## 2. Contextual datasets
 
-The following shows accuracy and reaction time from an b-back that tests memory for a sequence of letters instead of object locations! Same idea, different stimulus.
+The following shows accuracy and reaction time from an n-back that tests memory for a sequence of letters instead of object locations! Same idea, different stimulus.
 
 ### N-back accuracy across vexing and calming music
 <vegachart schema-url="{{ site.baseurl }}/assets/json/final_nback_context_accuracy.json" style="width: 100%"></vegachart>
 
 This second visualization compares the 10 individual ego subnetworks by total user count while simultaneously encoding how tightly interconnected each subnetwork's members are. In this bar chart, each ego subnetwork (`ego_label:N`) is encoded on the x-axis as a nominal category sorted in descending order by size, subnetwork population (`total_members:Q`) is encoded on the y-axis as a quantitative variable, and the average friend count within each subnetwork (`mean_degree:Q`) is mapped to a color scale using the `viridis` colormap. I selected `viridis` because it is perceptually uniform and colorblind-safe, allowing viewers to see immediately that larger subnetworks (such as Ego 107 and Ego 1684) do not necessarily have the highest average internal connectivity compared to denser, mid-sized clusters like Ego 1912. To construct this dataset in Python, each node was assigned to its primary ego network using a minimum-ID grouping rule over edges incident to the 10 ego centers, followed by a `.groupby().agg()` summary computing total members, mean degree, and maximum degree per subnetwork.
 
+### N-back reaction time across vexing and calming music
+<vegachart schema-url="{{ site.baseurl }}/assets/json/final_nback_context_rt.json" style="width: 100%"></vegachart>
+
 ## Interactivity Discussion
 
 To go beyond standard pan and zoom, both visualizations incorporate targeted Altair selection mechanisms that clarify overlapping network patterns. In the first plot, an interactive `binding_select` dropdown menu (`ego_select`) filters the entire degree histogram by individual ego subnetwork (`ego_label`), allowing the viewer to isolate how a single user's friend circle compares against the global right-tailed distribution without visual clutter. In the second plot, a `selection_point` click interaction (`bar_select`) paired with conditional opacity dims unselected bars to 35% opacity while keeping the clicked subnetwork at full brightness alongside rich hover tooltips, making it much easier to compare specific subnetworks side-by-side.
+
 
 ## Data & Analysis Links
 

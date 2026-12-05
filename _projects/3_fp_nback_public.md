@@ -1,7 +1,7 @@
 ---
 name: Comparing performance in easy vs. hard memory tasks
 tools: [Python, Altair, vega-lite]
-image: assets/pngs/Schematic-overview-of-N-back-spatial-task-The-N-back-spatial-task-consists-of-two.png
+image: assets/pngs/cars.png
 description: Interactive visualization of how accuracy and reaction time change between an easy and a hard memory task.
 custom_js:
   - vega.min
@@ -61,8 +61,6 @@ Main dataset: Behavioral data from a spatial n-back task with 25 participants (a
 Contextual dataset: Multimodal n-back task with music, behavioral data. PhysioNet. [Available at:](https://physionet.org/content/multimodal-nback-music/1.0.0/Behavioral_data/#files-panel). The files are separated by participant, so I combined them into one table. Only 5 participants (each with a Calming and a Vexing file) are in my version.
 
 Contextual visualizations: both contextual charts (accuracy and reaction time by music type) were made by me in Python with Altair. The code is in the notebook linked under "The Analysis" below.
-
-Image: see the link at the top of this page.
 
 Data & Analysis Links
 <div class="left"> {% include elements/button.html link="https://www.psycharchives.org/en/item/95f683ad-1956-49b6-b15e-60d56b60b98e" text="The Data" %} </div> <div class="right"> {% include elements/button.html link="https://github.com/praise58/praise58.github.io/blob/main/python_notebooks/final_visualization_public.ipynb" text="The Analysis" %} </div
